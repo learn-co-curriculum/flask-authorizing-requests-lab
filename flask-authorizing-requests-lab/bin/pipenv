@@ -1,0 +1,10 @@
+#!/bin/sh
+'''exec' /home/shelbychristensen/dev/labs/course10lab2part2/flask-authorizing-requests-lab/flask-authorizing-requests-lab/flask-authorizing-requests-lab/bin/python3 "$0" "$@"
+' '''
+# -*- coding: utf-8 -*-
+import re
+import sys
+from pipenv import cli
+if __name__ == '__main__':
+    sys.argv[0] = re.sub(r'(-script\.pyw|\.exe)?$', '', sys.argv[0])
+    sys.exit(cli())
