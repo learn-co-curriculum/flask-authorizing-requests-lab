@@ -87,12 +87,32 @@ class CheckSession(Resource):
 class MemberOnlyIndex(Resource):
     
     def get(self):
-        pass
+         # if the user is not logged in  block access
+        if not session.get('user_id'):
+            return {'error': 'Unauthorized'}, 401
+
+        # user is logged in return only member-only articles
+        articles = Article.query.filter(Article.is_member_only == True).all()
+        articles_json = [ArticleSchema().dump(article) for article in articles]
+
+        return make_response(articles_json, 200)
 
 class MemberOnlyArticle(Resource):
     
     def get(self, id):
-        pass
+        #if the user is not logged in block access
+        if not session.get('user_id'):
+            return {'error': 'Unauthorized'}, 401
+
+        # user is logged in, get the member-only article by id
+        article = Article.query.filter(Article.id == id).first()
+
+        # if it doesn't exist, return not found
+        if not article:
+            return {'error': 'Article not found'}, 404
+
+        article_json = ArticleSchema().dump(article)
+        return make_response(article_json, 200)
 
 api.add_resource(ClearSession, '/clear', endpoint='clear')
 api.add_resource(IndexArticle, '/articles', endpoint='article_list')
